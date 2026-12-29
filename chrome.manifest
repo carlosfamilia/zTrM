@@ -1,0 +1,4 @@
+# chrome.manifest — zTrM plugin chrome registration
+# Maps content resources for Zotero's bootstrapped-plugin model.
+
+content ztrm chrome/content/

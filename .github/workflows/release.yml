@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Require a protected release tag
+        env:
+          GITHUB_REF_PROTECTED: ${{ github.ref_protected }}
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_PROTECTED}" != "true" ]; then
+            echo "Refusing to publish from an unprotected tag." >&2
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify release tag matches manifest version
+        shell: bash
+        run: |
+          VERSION="$(node -p "JSON.parse(require('fs').readFileSync('manifest.json','utf8')).version")"
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest version ${VERSION}" >&2
+            exit 1
+          fi
+
+      - name: Test and build release artifacts
+        run: ZTRM_RELEASE=1 ./scripts/build.sh
+
+      - name: Publish immutable version release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          XPI="dist/zTrM-${VERSION}.xpi"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "Versioned release ${GITHUB_REF_NAME} already exists; refusing to replace immutable assets." >&2
+            exit 1
+          fi
+          gh release create "${GITHUB_REF_NAME}" "${XPI}" \
+            --verify-tag \
+            --generate-notes \
+            --title "zTrM ${VERSION}"
+
+      - name: Publish stable update channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # The stable update channel is intentionally mutable; it points to
+          # the latest approved versioned release.
+          if gh release view release >/dev/null 2>&1; then
+            gh release upload release dist/updates.json --clobber
+          else
+            gh release create release dist/updates.json \
+              --target "${GITHUB_SHA}" \
+              --title "zTrM update channel" \
+              --notes "Machine-readable update manifest for Zotero." \
+              --latest=false
+          fi

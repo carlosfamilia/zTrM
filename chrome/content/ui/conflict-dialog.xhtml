@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<dialog id="ztrm-conflict-dialog"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        title="Sync Conflict Detected"
+        buttons="cancel,accept"
+        width="760"
+        height="480"
+        style="width: 760px; min-width: 760px; min-height: 480px;">
+  <script><![CDATA[
+    function dialogArguments() {
+      return window.arguments && window.arguments[0] ? window.arguments[0] : {};
+    }
+    function populate() {
+      const conflict = dialogArguments().conflict || {};
+      const identity = conflict.documentIdentity || {};
+      document.getElementById("ztrm-conflict-title").value =
+        "Conflict: " + (identity.title || "Unknown Document");
+      document.getElementById("ztrm-conflict-document").value =
+        (identity.filename || "Unknown") + " (" + (identity.zoteroKey || "no key") + ")";
+      document.getElementById("ztrm-conflict-type").value = conflict.type || "Unknown";
+      document.getElementById("ztrm-conflict-reason").textContent =
+        conflict.reason || "Conflicting changes were detected on both sides.";
+      const isAnnotationConflict =
+        String(conflict.type || "").toLowerCase().includes("annotation");
+      document.getElementById("ztrm-merge-annotations").hidden =
+        !isAnnotationConflict;
+      const defaultPolicy = isAnnotationConflict
+        ? "merge_annotations"
+        : (conflict.defaultPolicy || "keep_local");
+      document.getElementById("ztrm-conflict-policy").value =
+        defaultPolicy === "merge_annotations" && !isAnnotationConflict
+          ? "keep_local"
+          : defaultPolicy;
+    }
+    window.addEventListener("load", () => {
+      if (typeof window.centerWindowOnScreen === "function") {
+        window.centerWindowOnScreen();
+      }
+    }, { once: true });
+    document.addEventListener("DOMContentLoaded", populate, { once: true });
+    document.addEventListener("dialogaccept", event => {
+      const value = document.getElementById("ztrm-conflict-policy").value;
+      const conflict = dialogArguments().conflict || {};
+      const isAnnotationConflict =
+        String(conflict.type || "").toLowerCase().includes("annotation");
+      if (!["merge_annotations", "keep_local", "keep_remote"].includes(value) ||
+          (value === "merge_annotations" && !isAnnotationConflict)) {
+        event.preventDefault();
+        return;
+      }
+      dialogArguments().result = value;
+    });
+    document.addEventListener("dialogcancel", () => {
+      dialogArguments().result = null;
+    });
+  ]]></script>
+  <vbox flex="1" style="padding: 12px;">
+    <label id="ztrm-conflict-title" value="" style="font-weight: bold; font-size: 14px;"/>
+    <separator/>
+    <label value="Document:" control="ztrm-conflict-document"/>
+    <label id="ztrm-conflict-document" value=""/>
+    <label value="Conflict type:" control="ztrm-conflict-type"/>
+    <label id="ztrm-conflict-type" value=""/>
+    <label value="Reason:" control="ztrm-conflict-reason"/>
+    <description id="ztrm-conflict-reason" flex="1"/>
+    <separator/>
+    <label value="Resolution:" control="ztrm-conflict-policy"/>
+    <radiogroup id="ztrm-conflict-policy" orient="vertical">
+      <radio id="ztrm-merge-annotations"
+             value="merge_annotations"
+             label="Merge annotation changes (keep both edited annotations)"/>
+      <radio value="keep_remote" label="Keep reMarkable (remote) version"/>
+      <radio value="keep_local" label="Keep Zotero (local) version"/>
+    </radiogroup>
+  </vbox>
+</dialog>

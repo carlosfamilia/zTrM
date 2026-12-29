@@ -1,0 +1,225 @@
+zTrM preferences pane
+
+#ztrm-pref-pane {
+  --ztrm-accent: #5b5bd6;
+  --ztrm-accent-hover: #4a4ac4;
+  --ztrm-success: #2e8b57;
+  --ztrm-danger: #b42318;
+  --ztrm-muted: color-mix(in srgb, currentColor 68%, transparent);
+  --ztrm-border: color-mix(in srgb, currentColor 18%, transparent);
+  --ztrm-surface: color-mix(in srgb, currentColor 4%, transparent);
+  --ztrm-focus: color-mix(in srgb, var(--ztrm-accent) 30%, transparent);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ztrm-prefs-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  padding: 14px 18px 24px;
+}
+
+
+.ztrm-pane-header {
+  margin: 0 2px 14px;
+}
+
+.ztrm-pane-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.ztrm-pane-header description {
+  color: var(--ztrm-muted);
+}
+
+.ztrm-card {
+  margin: 0 0 12px;
+  padding: 10px 14px 14px;
+  border: 1px solid var(--ztrm-border);
+  border-radius: 8px;
+  background: var(--ztrm-surface);
+}
+
+.ztrm-card-title {
+  margin: 0;
+  padding: 0;
+}
+
+.ztrm-card-title h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.ztrm-help-text {
+  margin: 0 0 10px;
+  color: var(--ztrm-muted);
+  line-height: 1.45;
+}
+
+.ztrm-status-row {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ztrm-status-indicator {
+  font-size: 16px;
+  color: #9a9a9a !important;
+}
+
+.ztrm-status-indicator[data-state="connected"] {
+  color: var(--ztrm-success) !important;
+}
+
+.ztrm-status-indicator[data-state="disconnected"] {
+  color: var(--ztrm-danger) !important;
+}
+
+.ztrm-auth-status {
+  font-weight: 650;
+}
+
+.ztrm-connection-view {
+  margin-top: 2px;
+}
+
+.ztrm-code-row {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ztrm-field-label {
+  display: block;
+  margin: 0 0 5px;
+  font-weight: 600;
+}
+
+.ztrm-code-input,
+.ztrm-text-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--ztrm-border);
+  border-radius: 5px;
+  background: Field;
+  color: FieldText;
+  font: inherit;
+}
+
+.ztrm-code-input {
+  max-width: 230px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.ztrm-code-input:focus,
+.ztrm-text-input:focus {
+  border-color: var(--ztrm-accent);
+  outline: 3px solid var(--ztrm-focus);
+}
+
+.ztrm-help-text {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.45;
+}
+
+.ztrm-field-help {
+  margin-top: 7px;
+  color: var(--ztrm-muted);
+  font-size: 0.92em;
+}
+
+.ztrm-link-button {
+  min-width: 0;
+  margin: 0;
+  padding-inline: 0;
+  color: LinkText;
+  text-decoration: underline;
+}
+
+.ztrm-connect-button {
+  min-width: 110px;
+}
+
+.ztrm-connected-view {
+  gap: 12px;
+}
+
+.ztrm-policy-group {
+  gap: 5px;
+}
+
+.ztrm-action-row {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+#ztrm-pref-pane button {
+  min-width: 112px;
+}
+
+#ztrm-pref-pane .ztrm-btn-primary {
+  color: white;
+  background: var(--ztrm-accent);
+  border-color: var(--ztrm-accent);
+}
+
+#ztrm-pref-pane .ztrm-btn-primary:hover {
+  background: var(--ztrm-accent-hover);
+}
+
+#ztrm-pref-pane .ztrm-btn-danger {
+  color: var(--ztrm-danger);
+}
+
+.ztrm-message {
+  margin-top: 10px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  white-space: normal;
+}
+
+.ztrm-message[data-state="error"] {
+  color: var(--ztrm-danger);
+  background: color-mix(in srgb, var(--ztrm-danger) 10%, transparent);
+}
+
+.ztrm-message[data-state="success"] {
+  color: var(--ztrm-success);
+  background: color-mix(in srgb, var(--ztrm-success) 10%, transparent);
+}
+
+@media (max-width: 620px) {
+  .ztrm-prefs-container {
+    padding-inline: 8px;
+  }
+
+  .ztrm-code-row,
+  .ztrm-action-row {
+    display: block;
+  }
+
+  .ztrm-code-input {
+    max-width: none;
+  }
+}
+
+.ztrm-separator-medium {
+  height: 0.75em;
+  min-height: 0.75em;
+}
+
+.ztrm-section-rule {
+  display: block;
+  height: 0;
+  border-top: 1px solid var(--ztrm-border);
+  margin: 8px 0 12px;
+  width: 100%;
+}

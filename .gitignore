@@ -1,0 +1,46 @@
+# Dependencies
+/node_modules/
+
+# Generated test and build output
+/coverage/
+/dist/
+
+# Local credentials and test authentication material
+/tests/token.json
+/tests/*token*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+
+# The legacy plugin is maintained outside this repository
+/old/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Editor and operating-system metadata
+.DS_Store
+**/.DS_Store
+/.idea/
+/.vscode/
+
+# Local Zotero/reMarkable test data
+/tests/local/
+/tests/downloads/
+
+# Private development and validation records
+/notes/
+/FULL_AUDIT.md
+/ARCHITECTURE.md
+/IMPLEMENTATION_SPEC.md
+/LIVE_VALIDATION_CHECKLIST.md
+*.xpi
+*.sqlite*
+sync-state.json*

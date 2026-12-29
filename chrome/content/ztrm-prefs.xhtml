@@ -1,0 +1,112 @@
+<vbox id="ztrm-pref-pane" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+  xmlns:html="http://www.w3.org/1999/xhtml"
+  onload="Zotero.zTrM.preferences.load(document, 'ztrm')"
+  onunload="Zotero.zTrM.preferences.unload(document, 'ztrm')">
+
+  <vbox id="ztrm-prefs" class="ztrm-prefs-container">
+    <vbox class="ztrm-pane-header">
+      <description>
+        Synchronize Zotero PDFs and native annotations with reMarkable Cloud.
+      </description>
+    </vbox>
+
+    <groupbox class="ztrm-card">
+      <label class="ztrm-card-title">
+        <html:h2>reMarkable Connection</html:h2>
+      </label>
+      <html:hr class="ztrm-section-rule"/>
+
+      <hbox class="ztrm-status-row" align="center">
+        <label id="ztrm-auth-indicator" class="ztrm-status-indicator" aria-hidden="true">&#x25CF;</label>
+        <label id="ztrm-auth-status" value="&#160;Checking…" class="ztrm-auth-status" />
+      </hbox>
+
+      <vbox id="ztrm-prefs-disconnected-view" class="ztrm-connection-view">
+
+        <hbox class="ztrm-code-row" align="end">
+          <vbox flex="1">
+            <html:label class="ztrm-field-label" for="ztrm-otp-input">One-time access code</html:label>
+            <html:input id="ztrm-otp-input" class="ztrm-code-input" type="text" maxlength="8" inputmode="text"
+              autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcdefgh"
+              aria-describedby="ztrm-code-help" />
+          </vbox>
+          <button id="ztrm-register-btn" class="ztrm-btn-primary ztrm-connect-button" label="Connect" />
+        </hbox>
+
+        <html:p class="ztrm-help-text">
+          Generate a one-time code on the reMarkable connection page, then enter the
+          complete 8-character code at
+          <html:a id="ztrm-remarkable-link" href="https://my.remarkable.com/device/apps/connect">reMarkable</html:a>.
+          The code is used once to retrieve the authentication token from reMarkable.
+          Authentication tokens are stored securely in Zotero's login manager.
+        </html:p>
+      </vbox>
+
+      <hbox id="ztrm-prefs-connected-view" class="ztrm-connection-view ztrm-connected-view" align="center"
+        hidden="true">
+        <description flex="1">
+          This Zotero profile is connected to reMarkable Cloud.
+        </description>
+        <button id="ztrm-unregister-btn" class="ztrm-btn-danger" label="Disconnect" />
+      </hbox>
+
+      <description id="ztrm-auth-message" class="ztrm-message" hidden="true" />
+
+      <separator class="thin" />
+
+      <label class="ztrm-card-title">
+        <html:h2>reMarkable Root Folder</html:h2>
+      </label>
+      <html:hr class="ztrm-section-rule"/>
+      <description class="ztrm-help-text">
+        PDFs are placed below this folder. Zotero collection names are appended
+        as subfolders when applicable.
+      </description>
+      <html:label class="ztrm-field-label" for="ztrm-root-folder">Root folder path</html:label>
+      <html:input id="ztrm-root-folder" class="ztrm-text-input" type="text" value="/Zotero" autocomplete="off"
+        spellcheck="false" />
+
+      <separator class="ztrm-separator-medium"/>
+
+
+      <label class="ztrm-card-title">
+        <html:h2>Conflict Resolution</html:h2>
+      </label>
+      <html:hr class="ztrm-section-rule"/>
+      <description class="ztrm-help-text">
+        Choose the default behavior for PDF conflicts. Annotation conflicts can
+        also be merged from their conflict dialog.
+      </description>
+      <radiogroup id="ztrm-conflict-policy" class="ztrm-policy-group">
+        <radio value="merge_annotations" label="Merge annotation changes (when applicable)" selected="true" />
+        <radio value="keep_rm" label="Always prefer reMarkable" />
+        <radio value="keep_zotero" label="Always prefer Zotero" />
+        <radio value="ask" label="Ask me each time" />
+      </radiogroup>
+
+      <separator class="ztrm-separator-medium"/>
+
+      <label class="ztrm-card-title">
+        <html:h2>Synchronization</html:h2>
+      </label>
+      <html:hr class="ztrm-section-rule"/>
+      <description class="ztrm-help-text">
+        Full synchronization compares PDF and native annotation changes on both
+        Zotero and reMarkable.
+      </description>
+      <hbox class="ztrm-action-row">
+        <button id="ztrm-sync-btn" class="ztrm-btn-primary" label="Sync Now" />
+      </hbox>
+      <description id="ztrm-sync-status" class="ztrm-message" hidden="true" />
+
+      <label class="ztrm-card-title">
+        <html:h2>Debugging</html:h2>
+      </label>
+      <html:hr class="ztrm-section-rule"/>
+
+      <checkbox id="ztrm-debug-logging-checkbox" class="ztrm-debug-checkbox"
+        label="Enable debug logging"
+        tooltiptext="Show [zTrM] messages in Error Console and Zotero Debug Output. Takes effect immediately." />
+    </groupbox>
+  </vbox>
+</vbox>

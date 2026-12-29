@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "zTrM",
+  "version": "1.0.0",
+  "description": "zTrM - Zotero reMarkable synchronization plugin",
+  "homepage_url": "https://github.com/carlosfamilia/zTrM",
+  "icons": {
+    "48": "assets/icons/icon.svg",
+    "96": "assets/icons/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zTrM@carlosfamilia.github.com",
+      "update_url": "https://github.com/carlosfamilia/zTrM/releases/download/release/updates.json",
+      "strict_min_version": "9.0",
+      "strict_max_version": "11.0.*"
+    }
+  }
+}
