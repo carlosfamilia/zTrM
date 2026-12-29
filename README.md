@@ -42,10 +42,14 @@ ZTRM_RELEASE=1 ./scripts/build.sh
 
 The build runs static checks, tests and coverage checks. It writes the plugin and update manifest to `dist/`.
 
-## Acknowledgments
+## Disclaimer
 
-zTrM was developed with the help of ChatGPT.
+This plugin was developed with the assistance of OpenAI’s ChatGPT, including code generation, debugging and testing.
+
+Although efforts have been made to ensure reliability and data integrity, the software may contain bugs or unexpected behavior. Users are strongly encouraged to back up their documents and annotations before use.
+
+zTrM is an independent open-source project and is not affiliated with or endorsed by Zotero, reMarkable or OpenAI.
 
 ## License
 
-[MIT](LICENSE). This independent project uses an unofficial cloud protocol that can change without notice. It is unaffiliated with Zotero and reMarkable.
+[MIT](LICENSE). This independent project uses an unofficial cloud protocol that can change without notice.
