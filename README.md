@@ -42,6 +42,10 @@ ZTRM_RELEASE=1 ./scripts/build.sh
 
 The build runs static checks, tests and coverage checks. It writes the plugin and update manifest to `dist/`.
 
+## Acknowledgments
+
+zTrM was developed with the help of ChatGPT.
+
 ## License
 
 [MIT](LICENSE). This independent project uses an unofficial cloud protocol that can change without notice. It is unaffiliated with Zotero and reMarkable.
